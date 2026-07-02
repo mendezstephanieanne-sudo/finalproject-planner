@@ -1,0 +1,28 @@
+.landing{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:#eef4ff;
+}
+
+.landing h1{
+font-size:55px;
+margin-bottom:20px;
+}
+
+.landing p{
+font-size:22px;
+margin-bottom:40px;
+}
+
+.landing button{
+padding:15px 40px;
+font-size:20px;
+cursor:pointer;
+background:#0d6efd;
+color:white;
+border:none;
+border-radius:8px;
+}
