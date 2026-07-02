@@ -1,30 +1,24 @@
 import type { Meal } from "../../data/meals";
+import { useOrder } from "../../context/OrderContext";
+import "../../styles/planner.css";
 
 interface Props {
   meal: Meal;
-  selected: boolean;
-  onSelect: (meal: Meal) => void;
 }
 
-export default function MealCard({ meal, selected, onSelect }: Props) {
+export default function MealCard({ meal }: Props) {
+  const { mealSelections, toggleMeal } = useOrder();
+  const selected = Boolean(mealSelections[meal.id]);
+
   return (
-    <div
-      onClick={() => onSelect(meal)}
-      style={{
-        border: selected ? "3px solid orange" : "1px solid #ccc",
-        padding: 10,
-        cursor: "pointer",
-        width: 200,
-        borderRadius: 10,
-      }}
-    >
-      <img
-        src={meal.image}
-        alt={meal.name}
-        style={{ width: "100%", height: 120, objectFit: "cover" }}
-      />
+    <div className={`product-card ${selected ? "selected" : ""}`}>
+      <img src={meal.image} alt={meal.name} />
       <h3>{meal.name}</h3>
-      <p>₱{meal.price}</p>
+      <p className="price">₱{meal.price.toLocaleString()} per person</p>
+      <label className="meal-toggle">
+        <input type="checkbox" checked={selected} onChange={() => toggleMeal(meal.id)} />
+        <span>Select meal</span>
+      </label>
     </div>
   );
 }   

@@ -1,24 +1,43 @@
+import { Link } from "react-router-dom";
 import RoomList from "../components/rooms/RoomList";
 import Navbar from "../components/Navbar";
-
-import type { Room } from "../data/rooms";
-import { useState } from "react";
+import { useOrder } from "../context/OrderContext";
+import "../styles/planner.css";
 
 export default function VenuePage() {
-  const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);
-  const [room, setRoom] = useState<Room | null>(null);
+  const { venueTotal, orderLines } = useOrder();
 
   return (
-    <div style={{ padding: 20 }}>
-      <Navbar></Navbar>
+    <div className="page-shell">
+      <div className="page-card">
+        <Navbar />
+        <div className="page-header">
+          <div>
+            <h1>Venue Selection</h1>
+            <p>Choose the conference rooms you want to reserve and set the quantity for each.</p>
+          </div>
+          <Link to="/addons" className="step-link">
+            Continue to Addons
+          </Link>
+        </div>
 
-      <h1>Venue</h1>
+        <RoomList />
 
-      <RoomList onSelectRoom={setSelectedRoom} />
-
-  
-
-     
+        <div className="summary-card">
+          <h3>Venue Summary</h3>
+          <ul className="summary-list">
+            {orderLines
+              .filter((item) => item.category === "venue")
+              .map((item) => (
+                <li key={item.id}>
+                  <span>{item.name}</span>
+                  <span>₱{item.total.toLocaleString()}</span>
+                </li>
+              ))}
+          </ul>
+          <div className="summary-total">Venue Total: ₱{venueTotal.toLocaleString()}</div>
+        </div>
+      </div>
     </div>
   );
 }

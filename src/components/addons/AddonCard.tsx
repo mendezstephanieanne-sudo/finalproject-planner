@@ -1,30 +1,29 @@
 import type { Addon } from "../../data/addons";
+import { useOrder } from "../../context/OrderContext";
+import "../../styles/planner.css";
 
 interface Props {
   addon: Addon;
-  selected: boolean;
-  onToggle: (addon: Addon) => void;
 }
 
-export default function AddonCard({ addon, selected, onToggle }: Props) {
+export default function AddonCard({ addon }: Props) {
+  const { addonQuantities, incrementAddon, decrementAddon } = useOrder();
+  const quantity = addonQuantities[addon.id] ?? 0;
+
   return (
-    <div
-      onClick={() => onToggle(addon)}
-      style={{
-        border: selected ? "3px solid blue" : "1px solid #ccc",
-        padding: 10,
-        cursor: "pointer",
-        width: 200,
-        borderRadius: 10,
-      }}
-    >
-      <img
-        src={addon.image}
-        alt={addon.name}
-        style={{ width: "100%", height: 120, objectFit: "cover" }}
-      />
+    <div className={`product-card ${quantity > 0 ? "selected" : ""}`}>
+      <img src={addon.image} alt={addon.name} />
       <h3>{addon.name}</h3>
-      <p>₱{addon.price}</p>
+      <p className="price">₱{addon.price.toLocaleString()} each</p>
+      <div className="quantity-controls">
+        <button className="qty-btn" onClick={() => decrementAddon(addon.id)}>
+          −
+        </button>
+        <span className="qty-value">{quantity}</span>
+        <button className="qty-btn" onClick={() => incrementAddon(addon.id)}>
+          +
+        </button>
+      </div>
     </div>
   );
 }

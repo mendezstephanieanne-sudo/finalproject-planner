@@ -1,31 +1,13 @@
-import { useState } from "react";
 import { meals } from "../../data/meals";
-import type { Meal } from "../../data/meals";
 import MealCard from "./MealCard";
 
-interface Props {
-  onSelect: (meal: Meal) => void;
-}
-
-export default function MealList({ onSelect }: Props) {
-  const [selectedMeal, setSelectedMeal] = useState<Meal | null>(null);
-
-  const handleSelect = (meal: Meal) => {
-    setSelectedMeal(meal);
-    onSelect(meal);
-  };
-
+export default function MealList() {
   return (
-    <div>
-      <h2>Meals</h2>
-      <div style={{ display: "flex", gap: 10 }}>
+    <div className="section-card">
+      <h2>Meal Packages</h2>
+      <div className="card-grid">
         {meals.map((meal) => (
-          <MealCard
-            key={meal.id}
-            meal={meal}
-            selected={selectedMeal?.id === meal.id}
-            onSelect={handleSelect}
-          />
+          <MealCard key={meal.id} meal={meal} />
         ))}
       </div>
     </div>

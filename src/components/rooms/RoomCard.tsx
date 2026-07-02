@@ -1,30 +1,29 @@
 import type { Room } from "../../data/rooms";
+import { useOrder } from "../../context/OrderContext";
+import "../../styles/planner.css";
 
 interface Props {
   room: Room;
-  selected: boolean;
-  onSelect: (room: Room) => void;
 }
 
-export default function RoomCard({ room, selected, onSelect }: Props) {
+export default function RoomCard({ room }: Props) {
+  const { roomQuantities, incrementRoom, decrementRoom } = useOrder();
+  const quantity = roomQuantities[room.id] ?? 0;
+
   return (
-    <div
-      onClick={() => onSelect(room)}
-      style={{
-        border: selected ? "3px solid green" : "1px solid #ccc",
-        padding: 10,
-        cursor: "pointer",
-        width: 200,
-        borderRadius: 10,
-      }}
-    >
-      <img
-        src={room.image}
-        alt={room.name}
-        style={{ width: "100%", height: 120, objectFit: "cover" }}
-      />
+    <div className={`product-card ${quantity > 0 ? "selected" : ""}`}>
+      <img src={room.image} alt={room.name} />
       <h3>{room.name}</h3>
-      <p>₱{room.price}</p>
+      <p className="price">₱{room.price.toLocaleString()} each</p>
+      <div className="quantity-controls">
+        <button className="qty-btn" onClick={() => decrementRoom(room.id)}>
+          −
+        </button>
+        <span className="qty-value">{quantity}</span>
+        <button className="qty-btn" onClick={() => incrementRoom(room.id)}>
+          +
+        </button>
+      </div>
     </div>
   );
 }
