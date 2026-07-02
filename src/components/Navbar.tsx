@@ -9,16 +9,7 @@ export default function Navbar() {
       <h2 className="logo">Conference Planner</h2>
 
       <div className="nav-links">
-        <Link to="/" className={location.pathname === "/" ? "active" : ""}>
-          Home
-        </Link>
-
-        <Link
-          to="/planner"
-          className={location.pathname === "/planner" ? "active" : ""}
-        >
-          Planner
-        </Link>
+       
 
         <Link
           to="/venue"
