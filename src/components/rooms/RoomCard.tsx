@@ -14,6 +14,7 @@ export default function RoomCard({ room }: Props) {
     <div className={`product-card ${quantity > 0 ? "selected" : ""}`}>
       <img src={room.image} alt={room.name} />
       <h3>{room.name}</h3>
+      <h4>Capacity: {room.capasity}</h4>
       <p className="price">₱{room.price.toLocaleString()} each</p>
       <div className="quantity-controls">
         <button className="qty-btn" onClick={() => decrementRoom(room.id)}>

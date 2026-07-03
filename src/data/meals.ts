@@ -8,20 +8,26 @@ export interface Meal {
 export const meals: Meal[] = [
   {
     id: 1,
-    name: "Buffet",
-    price: 1200,
+    name: "Breakfast",
+    price: 200,
     image: "/assets/meals/buffet.jpg",
   },
   {
     id: 2,
-    name: "Snacks",
-    price: 300,
+    name: "Lunch",
+    price: 500,
     image: "/assets/meals/snacks.jpg",
   },
   {
     id: 3,
-    name: "Plated Meal",
+    name: "Snack",
     price: 700,
     image: "/assets/meals/plated.jpg",
+  },
+    {
+    id: 4,
+    name: "Dinner",
+    price: 1000,
+    image: "/assets/meals/dinner.jpg",
   },
 ];

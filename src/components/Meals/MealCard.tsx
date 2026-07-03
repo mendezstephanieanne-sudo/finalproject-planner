@@ -12,7 +12,6 @@ export default function MealCard({ meal }: Props) {
 
   return (
     <div className={`product-card ${selected ? "selected" : ""}`}>
-      <img src={meal.image} alt={meal.name} />
       <h3>{meal.name}</h3>
       <p className="price">₱{meal.price.toLocaleString()} per person</p>
       <label className="meal-toggle">

@@ -10,8 +10,8 @@ export default function LandingPage() {
      
 
       <div style={{ textAlign: "center", marginTop: "80px" }}>
-        <h1>Conference Planner App</h1>
-        <p>Plan your event rooms, meals, and add-ons easily</p>
+        <h1>EventEase Planner</h1>
+        <p className="landingpage">Welcome to a modern conference and event planning company dedicated to making event organization simple, efficient, and stress-free. We specialize in helping clients plan conferences, seminars, workshops, corporate meetings, and special events by providing an easy-to-use planning platform. Our application allows users to select event venues, customize room setups, choose meal packages, add optional services, and calculate the total event cost in real time. At EventEase Planner, our mission is to deliver exceptional planning experiences through innovative technology, reliable service, and customer-focused solutions, ensuring every event is organized with professionalism and success.</p>
 
         <button onClick={() => navigate("/venue")}>
           Start Planning
